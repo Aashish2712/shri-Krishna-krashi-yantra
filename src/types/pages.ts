@@ -21,7 +21,8 @@ export interface ManufacturingContent {
   foundation: { title: string; paragraphs: string[] }
   approach: { title: string; intro: string; steps: string[]; note: string }
   construction: { title: string; intro: string; note: string }
-  gallery: { title: string; items: { src: string; alt: string; caption: string; width: number; height: number }[] }
+  gallery: { title: string; items: { alt: string; caption: string }[] }
+  viewDetails: (productName: string) => string
   cta: { title: string; text: string }
 }
 
@@ -31,16 +32,19 @@ export interface DealerContent {
   focus: { title: string; items: string[] }
   disclaimer: { title: string; text: string }
   form: { title: string; intro: string }
+  talkFirst: string
 }
 
 export interface QuoteContent {
   hero: PageIntro
   form: { title: string; intro: string }
-  aside: { title: string; points: string[] }
+  aside: { title: string; points: string[]; askDirectly: string }
 }
 
 export interface ContactContent {
   hero: PageIntro
   details: { title: string; locationNote: string }
+  labels: { whatsapp: string; phone: string; email: string; instagram: string; location: string }
   form: { title: string; intro: string }
+  cta: { title: string; text: string }
 }

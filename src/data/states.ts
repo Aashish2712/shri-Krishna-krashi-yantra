@@ -1,5 +1,6 @@
-// Indian states and union territories, used by the State fields.
-export const indianStates: string[] = [
+// Indian states and union territories, used by the State fields. Values stay in
+// English (they are what a future API receives); display names are in the dictionaries.
+export const indianStates = [
   'Andaman and Nicobar Islands',
   'Andhra Pradesh',
   'Arunachal Pradesh',
@@ -36,4 +37,6 @@ export const indianStates: string[] = [
   'Uttar Pradesh',
   'Uttarakhand',
   'West Bengal',
-]
+] as const
+
+export type StateName = (typeof indianStates)[number]

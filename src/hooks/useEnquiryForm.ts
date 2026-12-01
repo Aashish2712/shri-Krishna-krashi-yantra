@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import type { FormErrorItem, FormErrors, FormStatus, FormValues } from '../types/forms.ts'
+import type { FormErrors, FormIssueItem, FormStatus, FormValues } from '../types/forms.ts'
 import { hasErrors } from '../utils/validation.ts'
 
 interface UseEnquiryFormOptions<T extends FormValues> {
@@ -65,9 +65,11 @@ export function useEnquiryForm<T extends FormValues>({
     setStatus('idle')
   }
 
-  const errorItems: FormErrorItem[] = fieldOrder.flatMap((name) => {
-    const message = errors[name]
-    return message ? [{ name, message }] : []
+  // Issues are kept as data; the form component formats them in the active language,
+  // so messages update immediately if the visitor switches language.
+  const errorItems: FormIssueItem[] = fieldOrder.flatMap((name) => {
+    const issue = errors[name]
+    return issue ? [{ name, issue }] : []
   })
 
   return { values, errors, errorItems, status, summaryRef, handleChange, handleSubmit, reset }

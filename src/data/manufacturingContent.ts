@@ -34,21 +34,16 @@ export const manufacturingContent: ManufacturingContent = {
     title: 'Our implements',
     items: [
       {
-        src: '/images/hero-cultivator-closeup.webp',
         alt: 'Close view of a grey and orange cultivator frame with black tynes, photographed outdoors',
         caption: 'Close view of a cultivator frame and tynes',
-        width: 1400,
-        height: 1273,
       },
       {
-        src: '/images/manufacturing-chassis-detail.webp',
         alt: 'Painted cultivator frame with bolted joints and a yellow hitch, photographed outdoors',
         caption: 'Duck foot cultivator frame with bolted joints',
-        width: 900,
-        height: 1377,
       },
     ],
   },
+  viewDetails: (productName) => `View ${productName} details`,
   cta: {
     title: 'Questions about our implements?',
     text: 'Request a quotation or contact us to discuss the implement and configuration you need.',

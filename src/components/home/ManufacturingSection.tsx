@@ -1,20 +1,22 @@
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
+import { assetUrl } from '../../utils/assetUrl.ts'
 import Button from '../ui/Button.tsx'
 import SectionHeading from '../ui/SectionHeading.tsx'
 import './ManufacturingSection.css'
 
 function ManufacturingSection() {
-  const { manufacturing } = homeContent
+  const { t } = useLanguage()
+  const manufacturing = t.home.manufacturing
 
   return (
     <section className="section manufacturing" aria-labelledby="manufacturing-title">
       <div className="container manufacturing__grid">
         <div className="manufacturing__media">
           <img
-            src="/images/manufacturing-chassis-detail.webp"
+            src={assetUrl('images/manufacturing-chassis-detail.webp')}
             width={900}
             height={1377}
-            alt="Painted steel cultivator frame with bolted joints and a yellow hitch, photographed outdoors"
+            alt={manufacturing.imageAlt}
             loading="lazy"
             decoding="async"
           />
@@ -39,7 +41,7 @@ function ManufacturingSection() {
 
           <div className="manufacturing__action">
             <Button to="/manufacturing" variant="outline">
-              Manufacturing &amp; Quality
+              {manufacturing.cta}
             </Button>
           </div>
         </div>

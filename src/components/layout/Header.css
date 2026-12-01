@@ -139,6 +139,10 @@
   padding-left: var(--space-4);
 }
 
+.site-header__lang {
+  margin-top: var(--space-5);
+}
+
 .site-header__cta {
   margin-top: var(--space-5);
 }
@@ -185,6 +189,10 @@
     padding-left: 0;
     box-shadow: none;
     border-bottom-color: var(--color-red);
+  }
+
+  .site-header__lang {
+    margin-top: 0;
   }
 
   .site-header__cta {

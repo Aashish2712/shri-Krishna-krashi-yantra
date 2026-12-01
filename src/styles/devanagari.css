@@ -1,0 +1,39 @@
+/* Hindi (Devanagari) typography. Applies when <html lang="hi">.
+   - Devanagari needs more vertical room (matras above and below the line).
+   - Letter-spacing and uppercase styling are for Latin text; they break up
+     Devanagari conjuncts, so they are switched off.
+   The Latin brand name beside the logo keeps its tracking (it is not listed). */
+
+html:lang(hi) :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
+html:lang(hi) .btn,
+html:lang(hi) .language-switcher__option {
+  line-height: 1.5;
+}
+
+html:lang(hi) .hero__title,
+html:lang(hi) .page-hero__title {
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem);
+}
+
+html:lang(hi) .product-card__tagline,
+html:lang(hi) .section-heading__eyebrow,
+html:lang(hi) .page-hero__eyebrow,
+html:lang(hi) .page-hero__title,
+html:lang(hi) .site-footer__heading,
+html:lang(hi) .hero__tagline,
+html:lang(hi) .hero__title,
+html:lang(hi) .hero__fact dt,
+html:lang(hi) .selected-product__label,
+html:lang(hi) .prototype-notice__title,
+html:lang(hi) .contact-page__label,
+html:lang(hi) .manufacturing-page__tagline,
+html:lang(hi) .products-page__eyebrow,
+html:lang(hi) .product-detail__eyebrow,
+html:lang(hi) .product-detail__tagline,
+html:lang(hi) .btn {
+  letter-spacing: normal;
+  text-transform: none;
+}

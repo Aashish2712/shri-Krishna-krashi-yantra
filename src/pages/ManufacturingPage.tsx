@@ -2,19 +2,18 @@ import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button.tsx'
 import CtaBand from '../components/ui/CtaBand.tsx'
 import PageHero from '../components/ui/PageHero.tsx'
-import { manufacturingContent } from '../data/manufacturingContent.ts'
+import { manufacturingImages } from '../data/manufacturingImages.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
-import { getFeaturedProducts } from '../services/productService.ts'
+import { useProducts } from '../hooks/useProducts.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
 import './ManufacturingPage.css'
 
 function ManufacturingPage() {
-  useDocumentMeta(
-    'Manufacturing & Quality | Shree Krishna Krashi Yantra',
-    'How Shree Krishna Krashi Yantra builds agricultural implements in Tirla, Dhar: fabrication experience, our approach, and construction details from our catalogue.',
-  )
-  const { hero, foundation, approach, construction, gallery, cta } = manufacturingContent
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.manufacturing.title, t.meta.manufacturing.description)
+  const { hero, foundation, approach, construction, gallery, cta, viewDetails } = t.manufacturing
   // Only products with supplied facts are listed, so nothing is invented.
-  const detailedProducts = getFeaturedProducts().filter((product) => product.highlights.length > 0)
+  const detailedProducts = useProducts().filter((product) => product.highlights.length > 0)
 
   return (
     <>
@@ -64,9 +63,7 @@ function ManufacturingPage() {
                     <li key={fact}>{fact}</li>
                   ))}
                 </ul>
-                <Link to={`/products/${product.slug}`}>
-                  View {product.name} details
-                </Link>
+                <Link to={`/products/${product.slug}`}>{viewDetails(product.name)}</Link>
               </li>
             ))}
           </ul>
@@ -80,31 +77,34 @@ function ManufacturingPage() {
             {gallery.title}
           </h2>
           <ul className="manufacturing-page__gallery">
-            {gallery.items.map((item) => (
-              <li key={item.src}>
-                <figure>
-                  <img
-                    src={item.src}
-                    width={item.width}
-                    height={item.height}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>{item.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
+            {gallery.items.map((item, index) => {
+              const image = manufacturingImages[index]
+              return (
+                <li key={image.src}>
+                  <figure>
+                    <img
+                      src={image.src}
+                      width={image.width}
+                      height={image.height}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{item.caption}</figcaption>
+                  </figure>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>
 
       <CtaBand title={cta.title} text={cta.text}>
         <Button to="/request-quote" variant="secondary">
-          Request a Quote
+          {t.common.buttons.requestQuote}
         </Button>
         <Button to="/contact" variant="outline">
-          Contact Us
+          {t.common.buttons.contactUs}
         </Button>
       </CtaBand>
     </>

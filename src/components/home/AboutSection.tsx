@@ -1,10 +1,11 @@
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import Button from '../ui/Button.tsx'
 import SectionHeading from '../ui/SectionHeading.tsx'
 import './AboutSection.css'
 
 function AboutSection() {
-  const { about } = homeContent
+  const { t } = useLanguage()
+  const about = t.home.about
 
   return (
     <section className="section section--offwhite about" aria-labelledby="about-title">
@@ -18,7 +19,7 @@ function AboutSection() {
           ))}
           <div className="about__action">
             <Button to="/about" variant="outline">
-              More About Us
+              {about.moreCta}
             </Button>
           </div>
         </div>

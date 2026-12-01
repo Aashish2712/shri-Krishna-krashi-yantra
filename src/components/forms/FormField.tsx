@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import type { SelectOption } from '../../types/forms.ts'
 import { fieldId } from '../../utils/fieldId.ts'
 import './FormField.css'
@@ -40,6 +41,7 @@ function FormField({
   full = false,
   onChange,
 }: FormFieldProps) {
+  const { t } = useLanguage()
   const id = fieldId(idPrefix, name)
   const hintId = `${id}-hint`
   const errorId = `${id}-error`
@@ -59,7 +61,7 @@ function FormField({
   if (kind === 'select') {
     control = (
       <select {...shared} autoComplete={autoComplete}>
-        <option value="">Select</option>
+        <option value="">{t.forms.select}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -91,7 +93,7 @@ function FormField({
     <div className={className}>
       <label className="form-field__label" htmlFor={id}>
         {label}
-        {optional ? <span className="form-field__optional"> (optional)</span> : null}
+        {optional ? <span className="form-field__optional"> {t.forms.optional}</span> : null}
       </label>
       {hint ? (
         <p id={hintId} className="form-field__hint">
@@ -101,7 +103,7 @@ function FormField({
       {control}
       {error ? (
         <p id={errorId} className="form-field__error">
-          <span className="visually-hidden">Error: </span>
+          <span className="visually-hidden">{t.forms.errorPrefix}</span>
           {error}
         </p>
       ) : null}

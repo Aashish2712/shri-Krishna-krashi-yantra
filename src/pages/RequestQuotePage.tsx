@@ -4,20 +4,18 @@ import QuoteForm from '../components/forms/QuoteForm.tsx'
 import Button from '../components/ui/Button.tsx'
 import PageHero from '../components/ui/PageHero.tsx'
 import { company } from '../data/company.ts'
-import { quoteContent } from '../data/quoteContent.ts'
 import { resolveProductParam } from '../forms/quoteForm.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
 import './RequestQuotePage.css'
 
 function RequestQuotePage() {
-  useDocumentMeta(
-    'Request a Quote | Shree Krishna Krashi Yantra',
-    'Request a quotation for agricultural implements from Shree Krishna Krashi Yantra, Tirla, Dhar. Choose a product and tell us your requirement.',
-  )
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.quote.title, t.meta.quote.description)
   const [searchParams] = useSearchParams()
   // Linked from a product page as /request-quote?product=<slug>. Unknown slugs are ignored.
   const initialProduct = resolveProductParam(searchParams.get('product'))
-  const { hero, form, aside } = quoteContent
+  const { hero, form, aside } = t.quote
 
   return (
     <>
@@ -41,13 +39,13 @@ function RequestQuotePage() {
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <p className="quote-page__alt">Prefer to ask directly?</p>
+            <p className="quote-page__alt">{aside.askDirectly}</p>
             <div className="quote-page__actions">
               <Button href={company.whatsappHref} variant="primary" size="sm">
-                Message on WhatsApp
+                {t.common.buttons.messageOnWhatsApp}
               </Button>
               <Button to="/contact" variant="outline" size="sm">
-                Contact details
+                {t.common.buttons.contactDetails}
               </Button>
             </div>
           </aside>

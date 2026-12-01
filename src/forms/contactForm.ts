@@ -24,10 +24,10 @@ export const contactInitialValues: ContactFormValues = {
 
 export function validateContact(values: ContactFormValues): FormErrors<ContactFormValues> {
   return {
-    fullName: validateRequiredText(values.fullName, 'your full name', { min: 2, max: 100 }),
+    fullName: validateRequiredText(values.fullName, 'fullName', { min: 2, max: 100 }),
     mobile: validateMobile(values.mobile),
     email: validateOptionalEmail(values.email),
-    message: validateRequiredText(values.message, 'your message', { min: 10, max: 1000 }),
+    message: validateRequiredText(values.message, 'message', { min: 10, max: 1000 }),
   }
 }
 

@@ -3,16 +3,14 @@ import FormCard from '../components/forms/FormCard.tsx'
 import Button from '../components/ui/Button.tsx'
 import PageHero from '../components/ui/PageHero.tsx'
 import { company } from '../data/company.ts'
-import { dealerContent } from '../data/dealerContent.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
 import './DealersPage.css'
 
 function DealersPage() {
-  useDocumentMeta(
-    'Become a Dealer | Shree Krishna Krashi Yantra',
-    'Interested in dealing in agricultural implements from Shree Krishna Krashi Yantra, Tirla, Dhar? Send a dealer enquiry. Submitting does not guarantee a dealership.',
-  )
-  const { hero, why, focus, disclaimer, form } = dealerContent
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.dealers.title, t.meta.dealers.description)
+  const { hero, why, focus, disclaimer, form, talkFirst } = t.dealers
 
   return (
     <>
@@ -49,9 +47,9 @@ function DealersPage() {
               <DealerForm />
             </FormCard>
             <div className="dealers-page__alt">
-              <p>Prefer to talk first?</p>
+              <p>{talkFirst}</p>
               <Button href={company.whatsappHref} variant="outline" size="sm">
-                Message on WhatsApp
+                {t.common.buttons.messageOnWhatsApp}
               </Button>
             </div>
           </div>

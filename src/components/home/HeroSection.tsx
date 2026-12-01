@@ -1,35 +1,36 @@
-import { company } from '../../data/company.ts'
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
+import { assetUrl } from '../../utils/assetUrl.ts'
 import Button from '../ui/Button.tsx'
 import './HeroSection.css'
 
 function HeroSection() {
-  const { hero } = homeContent
+  const { t } = useLanguage()
+  const hero = t.home.hero
 
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__content">
-          <p className="hero__tagline">{company.tagline}</p>
+          <p className="hero__tagline">{t.company.tagline}</p>
           <h1 id="hero-title" className="hero__title">
             {hero.headline}
           </h1>
           <p className="hero__supporting">{hero.supporting}</p>
           <div className="hero__actions">
             <Button to="/products" variant="primary">
-              Explore Products
+              {hero.primaryCta}
             </Button>
             <Button to="/request-quote" variant="secondary">
-              Request a Quote
+              {hero.secondaryCta}
             </Button>
           </div>
         </div>
         <div className="hero__media">
           <img
-            src="/images/hero-cultivator-closeup.webp"
+            src={assetUrl('images/hero-cultivator-closeup.webp')}
             width={1400}
             height={1273}
-            alt="Grey and orange cultivator frame with black tynes, photographed outdoors"
+            alt={hero.imageAlt}
             fetchPriority="high"
           />
         </div>

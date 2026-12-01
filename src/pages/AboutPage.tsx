@@ -4,18 +4,17 @@ import Button from '../components/ui/Button.tsx'
 import CtaBand from '../components/ui/CtaBand.tsx'
 import PageHero from '../components/ui/PageHero.tsx'
 import SectionHeading from '../components/ui/SectionHeading.tsx'
-import { aboutContent } from '../data/aboutContent.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
-import { getFeaturedProducts } from '../services/productService.ts'
+import { useProducts } from '../hooks/useProducts.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
+import { assetUrl } from '../utils/assetUrl.ts'
 import './AboutPage.css'
 
 function AboutPage() {
-  useDocumentMeta(
-    'About Us | Shree Krishna Krashi Yantra',
-    'Shree Krishna Krashi Yantra is an agricultural machinery manufacturer in Tirla, District Dhar, Madhya Pradesh, growing from Shree Krishna Welding Workshop.',
-  )
-  const { hero, journey, commitment, cta } = aboutContent
-  const products = getFeaturedProducts()
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.about.title, t.meta.about.description)
+  const { hero, journey, commitment, cta } = t.about
+  const products = useProducts()
 
   return (
     <>
@@ -35,7 +34,7 @@ function AboutPage() {
           </div>
           <div className="about-page__media">
             <img
-              src="/images/product-cultivator-7-tynes.webp"
+              src={assetUrl('images/product-cultivator-7-tynes.webp')}
               width={1200}
               height={800}
               alt={journey.imageAlt}
@@ -71,10 +70,10 @@ function AboutPage() {
 
       <CtaBand title={cta.title} text={cta.text}>
         <Button to="/products" variant="primary">
-          Explore Products
+          {t.common.buttons.exploreProducts}
         </Button>
         <Button to="/contact" variant="outline">
-          Contact Us
+          {t.common.buttons.contactUs}
         </Button>
       </CtaBand>
     </>

@@ -1,6 +1,6 @@
-import { company } from './company.ts'
 import type { ContactContent } from '../types/pages.ts'
 
+// English contact page text. Contact details themselves live in data/company.ts.
 export const contactContent: ContactContent = {
   hero: {
     eyebrow: 'Contact us',
@@ -11,35 +11,19 @@ export const contactContent: ContactContent = {
     title: 'Contact details',
     locationNote: 'A full street address will be added once confirmed by the company.',
   },
+  labels: {
+    whatsapp: 'WhatsApp',
+    phone: 'Phone',
+    email: 'Email',
+    instagram: 'Instagram',
+    location: 'Manufacturing unit',
+  },
   form: {
     title: 'Send us a message',
     intro: 'Share your question and your mobile number.',
   },
-}
-
-export interface ContactMethod {
-  label: string
-  value: string
-  href: string
-  external: boolean
-}
-
-// Built from the central company data so contact details live in one place.
-export function getContactMethods(): ContactMethod[] {
-  return [
-    {
-      label: 'WhatsApp',
-      value: company.phoneDisplay,
-      href: company.whatsappHref,
-      external: true,
-    },
-    { label: 'Phone', value: company.phoneDisplay, href: company.phoneHref, external: false },
-    { label: 'Email', value: company.email, href: `mailto:${company.email}`, external: false },
-    {
-      label: 'Instagram',
-      value: company.instagramHandle,
-      href: company.instagramHref,
-      external: true,
-    },
-  ]
+  cta: {
+    title: 'Looking for a quotation?',
+    text: 'Choose an implement and tell us your requirement.',
+  },
 }

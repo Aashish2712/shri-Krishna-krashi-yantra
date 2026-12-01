@@ -47,15 +47,15 @@ export const dealerInitialValues: DealerFormValues = {
 
 export function validateDealer(values: DealerFormValues): FormErrors<DealerFormValues> {
   return {
-    fullName: validateRequiredText(values.fullName, 'your name', { min: 2, max: 100 }),
+    fullName: validateRequiredText(values.fullName, 'yourName', { min: 2, max: 100 }),
     mobile: validateMobile(values.mobile),
     email: validateOptionalEmail(values.email),
-    businessName: validateRequiredText(values.businessName, 'your business or shop name', { max: 120 }),
-    city: validateRequiredText(values.city, 'your city or town', { max: 80 }),
-    district: validateRequiredText(values.district, 'your district', { max: 80 }),
-    state: validateChoice(values.state, indianStates, 'your state'),
-    businessDetails: validateOptionalText(values.businessDetails, 'Existing business details', 1000),
-    message: validateOptionalText(values.message, 'Message', 1000),
+    businessName: validateRequiredText(values.businessName, 'businessName', { max: 120 }),
+    city: validateRequiredText(values.city, 'city', { max: 80 }),
+    district: validateRequiredText(values.district, 'district', { max: 80 }),
+    state: validateChoice(values.state, indianStates, 'state'),
+    businessDetails: validateOptionalText(values.businessDetails, 'businessDetails', 1000),
+    message: validateOptionalText(values.message, 'optionalMessage', 1000),
   }
 }
 

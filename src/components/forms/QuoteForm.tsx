@@ -1,13 +1,15 @@
 import { useId } from 'react'
-import { formContent } from '../../data/formContent.ts'
-import { indianStates } from '../../data/states.ts'
 import {
-  getProductOptions,
+  OTHER_PRODUCT,
   getQuoteInitialValues,
   quoteFieldOrder,
   validateQuote,
 } from '../../forms/quoteForm.ts'
 import { useEnquiryForm } from '../../hooks/useEnquiryForm.ts'
+import { useIssueFormatter } from '../../hooks/useIssueFormatter.ts'
+import { useProducts } from '../../hooks/useProducts.ts'
+import { useStateOptions } from '../../hooks/useStateOptions.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import Button from '../ui/Button.tsx'
 import FormField from './FormField.tsx'
 import FormSummary from './FormSummary.tsx'
@@ -20,10 +22,13 @@ interface QuoteFormProps {
   initialProduct: string
 }
 
-const stateOptions = indianStates.map((state) => ({ value: state, label: state }))
-
 function QuoteForm({ initialProduct }: QuoteFormProps) {
   const idPrefix = useId()
+  const { t } = useLanguage()
+  const { format, formatItems } = useIssueFormatter()
+  const stateOptions = useStateOptions()
+  const products = useProducts()
+  const f = t.forms
   const form = useEnquiryForm({
     initialValues: getQuoteInitialValues(initialProduct),
     validate: validateQuote,
@@ -33,51 +38,72 @@ function QuoteForm({ initialProduct }: QuoteFormProps) {
     idPrefix,
     name,
     value: form.values[name],
-    error: form.errors[name],
+    error: format(form.errors[name]),
     onChange: form.handleChange,
   })
+  // Option values are slugs (never translated); only labels change with the language.
+  const productOptions = [
+    ...products.map((product) => ({ value: product.slug, label: product.name })),
+    { value: OTHER_PRODUCT, label: f.otherProduct },
+  ]
 
   return (
     <form className="enquiry-form" onSubmit={form.handleSubmit} noValidate>
-      <PrototypeNotice {...formContent.prototype.quote} />
-      <p className="enquiry-form__required">{formContent.requiredNote}</p>
-      <FormSummary status={form.status} errors={form.errorItems} idPrefix={idPrefix} summaryRef={form.summaryRef} />
+      <PrototypeNotice {...f.prototype.quote} />
+      <p className="enquiry-form__required">{f.requiredNote}</p>
+      <FormSummary
+        status={form.status}
+        errors={formatItems(form.errorItems)}
+        idPrefix={idPrefix}
+        summaryRef={form.summaryRef}
+      />
 
       <div className="enquiry-form__grid">
-        <FormField {...field('fullName')} label="Full name" autoComplete="name" />
-        <FormField {...field('mobile')} label="Mobile number" kind="tel" autoComplete="tel" placeholder="98765 43210" />
-        <FormField {...field('email')} label="Email" kind="email" optional autoComplete="email" full />
-        <FormField {...field('state')} label="State" kind="select" options={stateOptions} autoComplete="address-level1" />
-        <FormField {...field('district')} label="District" autoComplete="address-level2" />
-        <FormField {...field('product')} label="Product" kind="select" options={getProductOptions()} full />
+        <FormField {...field('fullName')} label={f.fields.fullName} autoComplete="name" />
+        <FormField
+          {...field('mobile')}
+          label={f.fields.mobile}
+          kind="tel"
+          autoComplete="tel"
+          placeholder={f.placeholders.mobile}
+        />
+        <FormField {...field('email')} label={f.fields.email} kind="email" optional autoComplete="email" full />
+        <FormField
+          {...field('state')}
+          label={f.fields.state}
+          kind="select"
+          options={stateOptions}
+          autoComplete="address-level1"
+        />
+        <FormField {...field('district')} label={f.fields.district} autoComplete="address-level2" />
+        <FormField {...field('product')} label={f.fields.product} kind="select" options={productOptions} full />
         {form.values.product ? (
           <div className="form-field--full">
             <SelectedProductCard slug={form.values.product} />
           </div>
         ) : null}
-        <FormField {...field('quantity')} label="Quantity" kind="number" placeholder="For example 1" />
+        <FormField
+          {...field('quantity')}
+          label={f.fields.quantity}
+          kind="number"
+          placeholder={f.placeholders.quantity}
+        />
         <FormField
           {...field('tractorHp')}
-          label="Tractor HP"
+          label={f.fields.tractorHp}
           kind="number"
           optional
-          hint="Helps us confirm the right configuration."
+          hint={f.hints.tractorHp}
         />
-        <FormField
-          {...field('message')}
-          label="Additional requirements or message"
-          kind="textarea"
-          optional
-          full
-        />
+        <FormField {...field('message')} label={f.fields.message} kind="textarea" optional full />
       </div>
 
       <div className="enquiry-form__actions">
         <Button type="submit" variant="secondary">
-          Check my request
+          {f.submit.quote}
         </Button>
         <Button variant="outline" onClick={form.reset}>
-          Clear form
+          {f.clear}
         </Button>
       </div>
     </form>

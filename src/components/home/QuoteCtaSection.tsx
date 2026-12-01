@@ -1,10 +1,11 @@
 import { company } from '../../data/company.ts'
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import Button from '../ui/Button.tsx'
 import './QuoteCtaSection.css'
 
 function QuoteCtaSection() {
-  const { quote } = homeContent
+  const { t } = useLanguage()
+  const quote = t.home.quote
 
   return (
     <section className="section quote-cta" aria-labelledby="quote-title">
@@ -15,10 +16,10 @@ function QuoteCtaSection() {
         <p className="quote-cta__text">{quote.text}</p>
         <div className="quote-cta__actions">
           <Button to="/request-quote" variant="secondary">
-            Request a Quote
+            {quote.cta}
           </Button>
           <Button href={company.whatsappHref} variant="outline">
-            Message on WhatsApp
+            {quote.whatsappCta}
           </Button>
         </div>
       </div>

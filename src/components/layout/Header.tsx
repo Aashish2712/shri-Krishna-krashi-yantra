@@ -1,12 +1,15 @@
 import { Link, NavLink } from 'react-router-dom'
 import { company, logo } from '../../data/company.ts'
-import { headerNav, quoteLink } from '../../data/navigation.ts'
+import { headerNav, quoteRoute } from '../../data/navigation.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import { useMobileNav } from '../../hooks/useMobileNav.ts'
 import Button from '../ui/Button.tsx'
+import LanguageSwitcher from './LanguageSwitcher.tsx'
 import './Header.css'
 
 function Header() {
   const { isOpen, toggle, close, toggleRef } = useMobileNav()
+  const { t } = useLanguage()
 
   return (
     <header className="site-header">
@@ -32,14 +35,14 @@ function Header() {
           onClick={toggle}
         >
           <span className="site-header__toggle-bars" aria-hidden="true" />
-          <span className="visually-hidden">{isOpen ? 'Close menu' : 'Open menu'}</span>
+          <span className="visually-hidden">{isOpen ? t.common.closeMenu : t.common.openMenu}</span>
         </button>
 
         <div
           id="site-navigation"
           className={isOpen ? 'site-header__panel site-header__panel--open' : 'site-header__panel'}
         >
-          <nav aria-label="Main navigation">
+          <nav aria-label={t.common.mainNavigation}>
             <ul className="site-header__list">
               {headerNav.map((item) => (
                 <li key={item.to}>
@@ -51,15 +54,18 @@ function Header() {
                     }
                     onClick={close}
                   >
-                    {item.label}
+                    {t.nav.header[item.labelKey]}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
+          <div className="site-header__lang">
+            <LanguageSwitcher onSelect={close} />
+          </div>
           <div className="site-header__cta">
-            <Button to={quoteLink.to} variant="secondary" size="sm">
-              {quoteLink.label}
+            <Button to={quoteRoute} variant="secondary" size="sm">
+              {t.common.buttons.requestQuote}
             </Button>
           </div>
         </div>

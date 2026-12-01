@@ -18,5 +18,6 @@ export const quoteContent: QuoteContent = {
       'Product information on this website is a guide. Please confirm the configuration suitable for your tractor and farming requirements.',
       'Tractor horsepower helps us confirm the right configuration, but it is optional.',
     ],
+    askDirectly: 'Prefer to ask directly?',
   },
 }

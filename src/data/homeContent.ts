@@ -13,6 +13,16 @@ export const homeContent: HomeContent = {
       { label: 'Product range', value: 'Seed Drill, Cultivator, Duck Foot' },
       { label: 'Pricing', value: 'Quotation on request' },
     ],
+    imageAlt: 'Grey and orange cultivator frame with black tynes, photographed outdoors',
+    primaryCta: 'Explore Products',
+    secondaryCta: 'Request a Quote',
+  },
+  products: {
+    eyebrow: 'Our products',
+    title: 'Implements built for the field',
+    intro:
+      'Prices depend on the model and your requirements. Open a product to see its details, then request a quotation.',
+    viewAll: 'View Full Catalogue',
   },
   about: {
     eyebrow: 'About the company',
@@ -22,10 +32,13 @@ export const homeContent: HomeContent = {
       'We began as Shree Krishna Welding Workshop, with a strong focus on precision fabrication and practical engineering. That experience helps us understand the real-world challenges faced by farmers and tractor operators.',
       'Today we are developing it into a professional agricultural implements brand, focused on manufacturing strong, reliable and practical machinery for modern farming.',
     ],
+    moreCta: 'More About Us',
   },
   missionVision: {
     eyebrow: 'Mission and vision',
     title: 'What guides our work',
+    missionTitle: 'Our Mission',
+    visionTitle: 'Our Vision',
     mission:
       'To engineer robust, reliable, and high-performance agricultural implements designed specifically for Indian farming conditions, delivering durability and value for money.',
     vision:
@@ -49,13 +62,19 @@ export const homeContent: HomeContent = {
     ],
     stepsTitle: 'Our approach',
     steps: ['Manufacture', 'Quality Check', 'Dealer Support', 'Farmer Satisfaction'],
+    imageAlt: 'Painted cultivator frame with bolted joints and a yellow hitch, photographed outdoors',
+    cta: 'Manufacturing & Quality',
   },
   dealer: {
     title: 'Interested in becoming a dealer?',
     text: 'We are building our dealer network with a long-term approach, aiming for a trusted brand with a strong dealer network across Madhya Pradesh and beyond. Get in touch to start the conversation.',
+    cta: 'Become a Dealer',
+    whatsappCta: 'Message on WhatsApp',
   },
   quote: {
     title: 'Looking for the right implement?',
     text: 'Prices depend on the model and your requirements, so we work on quotations. Tell us what you need and request a quotation.',
+    cta: 'Request a Quote',
+    whatsappCta: 'Message on WhatsApp',
   },
 }

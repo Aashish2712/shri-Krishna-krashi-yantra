@@ -1,9 +1,10 @@
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import SectionHeading from '../ui/SectionHeading.tsx'
 import './MissionVisionSection.css'
 
 function MissionVisionSection() {
-  const { missionVision } = homeContent
+  const { t } = useLanguage()
+  const missionVision = t.home.missionVision
 
   return (
     <section className="section mission" aria-labelledby="mission-title">
@@ -14,11 +15,11 @@ function MissionVisionSection() {
 
         <div className="mission__cards">
           <article className="mission__card">
-            <h3>Our Mission</h3>
+            <h3>{missionVision.missionTitle}</h3>
             <p>{missionVision.mission}</p>
           </article>
           <article className="mission__card">
-            <h3>Our Vision</h3>
+            <h3>{missionVision.visionTitle}</h3>
             <p>{missionVision.vision}</p>
           </article>
         </div>

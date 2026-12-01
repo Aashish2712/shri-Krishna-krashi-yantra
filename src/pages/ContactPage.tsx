@@ -4,17 +4,16 @@ import Button from '../components/ui/Button.tsx'
 import CtaBand from '../components/ui/CtaBand.tsx'
 import PageHero from '../components/ui/PageHero.tsx'
 import { company } from '../data/company.ts'
-import { contactContent, getContactMethods } from '../data/contactContent.ts'
+import { getContactMethods } from '../data/contactMethods.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
 import './ContactPage.css'
 
 function ContactPage() {
-  useDocumentMeta(
-    'Contact Us | Shree Krishna Krashi Yantra',
-    'Contact Shree Krishna Krashi Yantra, Tirla, District Dhar, Madhya Pradesh, by WhatsApp, phone, email or Instagram, or send a message.',
-  )
-  const { hero, details, form } = contactContent
-  const methods = getContactMethods()
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.contact.title, t.meta.contact.description)
+  const { hero, details, form, labels, cta } = t.contact
+  const methods = getContactMethods(labels)
 
   return (
     <>
@@ -37,14 +36,14 @@ function ContactPage() {
                 </li>
               ))}
               <li className="contact-page__method">
-                <span className="contact-page__label">Manufacturing unit</span>
-                <span>{company.location}</span>
+                <span className="contact-page__label">{labels.location}</span>
+                <span>{t.company.location}</span>
                 <span className="contact-page__note">{details.locationNote}</span>
               </li>
             </ul>
             <div className="contact-page__cta">
               <Button href={company.whatsappHref} variant="primary">
-                Message on WhatsApp
+                {t.common.buttons.messageOnWhatsApp}
               </Button>
             </div>
           </div>
@@ -57,12 +56,12 @@ function ContactPage() {
         </div>
       </section>
 
-      <CtaBand title="Looking for a quotation?" text="Choose an implement and tell us your requirement.">
+      <CtaBand title={cta.title} text={cta.text}>
         <Button to="/request-quote" variant="secondary">
-          Request a Quote
+          {t.common.buttons.requestQuote}
         </Button>
         <Button to="/products" variant="outline">
-          Explore Products
+          {t.common.buttons.exploreProducts}
         </Button>
       </CtaBand>
     </>

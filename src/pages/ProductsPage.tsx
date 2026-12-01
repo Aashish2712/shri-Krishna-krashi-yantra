@@ -1,35 +1,28 @@
 import ProductCard from '../components/ui/ProductCard.tsx'
-import { getFeaturedProducts } from '../services/productService.ts'
+import { useProducts } from '../hooks/useProducts.ts'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
+import { useLanguage } from '../i18n/useLanguage.ts'
 import './ProductsPage.css'
 
 function ProductsPage() {
-  const products = getFeaturedProducts()
-  useDocumentMeta(
-    'Agricultural Implements | Shree Krishna Krashi Yantra',
-    'Explore agricultural implements from Shree Krishna Krashi Yantra. View available product information and request a quotation.',
-  )
+  const products = useProducts()
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.products.title, t.meta.products.description)
 
   return (
     <section className="products-page section">
         <div className="container">
           <div className="products-page__heading">
-            <p className="products-page__eyebrow">Our Products</p>
-            <h1>Implements built for the field</h1>
-            <p className="products-page__intro">
-              Prices depend on the model and your requirements. Open a product to see its
-              details, then request a quotation.
-            </p>
+            <p className="products-page__eyebrow">{t.productsPage.eyebrow}</p>
+            <h1>{t.productsPage.title}</h1>
+            <p className="products-page__intro">{t.productsPage.intro}</p>
           </div>
           <div className="products-page__grid">
             {products.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
-          <p className="products-page__note">
-            Product information is provided as a guide. Please contact us to confirm the
-            configuration suitable for your tractor and farming requirements.
-          </p>
+          <p className="products-page__note">{t.productsPage.note}</p>
         </div>
     </section>
   )

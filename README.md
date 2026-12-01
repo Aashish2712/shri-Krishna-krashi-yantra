@@ -21,9 +21,9 @@ npm run lint       # oxlint
 
 ## Status
 
-Milestones 1 and 2 are complete (homepage, brand foundation, product catalogue and product detail pages). Milestone 3 adds the About, Manufacturing & Quality, Become a Dealer, Request a Quote and Contact pages.
+Milestones 1 to 3 are complete (homepage, brand foundation, product pages, About, Manufacturing, Dealers, Quote and Contact). Milestone 4 makes the whole site bilingual, **English by default** with Hindi as an optional language, and corrects the official Instagram handle.
 
-**The forms are frontend prototypes.** They validate entries and show clear messages, but nothing is sent, saved or stored: no API call is made and no browser storage is used for form data. Each form says so on the page. There is no backend yet.
+**The forms are frontend prototypes.** They validate entries and show clear messages, but nothing is sent, saved or stored. Each form says so on the page, in both languages.
 
 ## Structure
 
@@ -36,14 +36,25 @@ Milestones 1 and 2 are complete (homepage, brand foundation, product catalogue a
 - `src/utils/`: pure helpers (`validation.ts`, `fieldId.ts`)
 - `src/layouts/`: shared public-site layout (skip link, header, page outlet, footer)
 - `src/pages/`: one component per route, plus `NotFoundPage`
-- `src/data/`: typed content (company details, navigation, products, homepage copy)
+- `src/data/`: typed data. English page copy (`*Content.ts`) is the English source for the dictionaries; `products.ts` holds slugs, numeric specs and photos only
 - `src/types/`: TypeScript types for the data modules
 - `src/services/`: data access (`productService.ts` is the single place to replace with an API call later)
 - `src/hooks/`: `useDocumentMeta` (title and description), `useMobileNav`, `useEnquiryForm` (form state and validation)
 - `src/routes.tsx`: route configuration
 - `public/logo/sk-logo.jpeg`: the client's original logo, unmodified. Do not edit, recolour, redraw or replace it.
 - `public/images/`: resized and compressed copies of genuine catalogue photographs (see `docs/REQUIRED_ASSETS.md`)
-- `src/i18n`: reserved, currently empty
+- `src/i18n/`: language system (see below and `docs/I18N.md`)
+
+## Language system (English default, Hindi optional)
+
+- Dictionaries: `src/i18n/translations/hi.ts` and `en.ts`. `en.ts` defines the type, so a missing or extra key in any language is a TypeScript error.
+- Components read text with `const { t, language, setLanguage } = useLanguage()`. There are no per-component translation tables.
+- First visit shows English. If a visitor picks Hindi, the choice is saved in `localStorage` under `skky-language` (the only thing stored there) and restored on every later visit. A missing or invalid saved value, or blocked storage, falls back to English. `<html lang>`, the page title and the meta description follow the language immediately, with no reload.
+- Switching language keeps the route, product slug and query string, because the language is state, not part of the URL.
+- Product numbers (HP, kg, mm) live once in `src/data/products.ts`; the dictionaries only hold wording, so numbers cannot differ between languages.
+- Validation produces issues as data and formats them at render time, so visible error messages change language at once.
+- To add a language, follow the steps in `src/i18n/types.ts`.
+- The Hindi wording needs client review before launch: see `docs/I18N.md`.
 
 ## Forms and future backend integration
 
@@ -52,7 +63,16 @@ Milestones 1 and 2 are complete (homepage, brand foundation, product catalogue a
 - Each `src/forms/*Form.ts` exports a `to*Payload` function that shapes the data the way a Django REST Framework endpoint could accept it (snake_case, optional email as `null`). Nothing calls it yet.
 - To connect a backend later: call the API from `handleSubmit` in `useEnquiryForm` after validation passes, add real sending, success and failure statuses, and remove the prototype notices in `src/data/formContent.ts`.
 - The quote form reads its product list from `src/services/productService.ts`. Product pages link to `/request-quote?product=<slug>`; unknown slugs are ignored.
-- The router stores scroll positions in `sessionStorage` (`ScrollRestoration`). No form data is stored.
+- The router stores scroll positions in `sessionStorage` (`ScrollRestoration`). No form data is stored; the only `localStorage` entry is the language preference.
+
+## Images and hosting under a subpath (GitHub Pages)
+
+- Project sites on GitHub Pages live under a subpath such as `https://<user>.github.io/<repo>/`. Vite's `base` setting rewrites the bundled JS and CSS, but **not** image paths written as strings in components.
+- Rule: never write `'/images/...'` or `'/logo/...'`. Every file from `public/` is referenced through `assetUrl('images/x.webp')` (`src/utils/assetUrl.ts`), which prepends `import.meta.env.BASE_URL`. The data modules (`company.ts`, `products.ts`, `manufacturingImages.ts`) already do this.
+- The router uses `basename: import.meta.env.BASE_URL` (`src/routes.tsx`), so routes and links also work under a subpath.
+- `base` itself is set where the site is built (`vite.config.ts` in the preview repository sets `/skky-preview-m4/`). The code works with any base, including the default `/`.
+- GitHub Pages has no server-side routing. The deploy workflow copies `dist/index.html` to `dist/404.html` so that direct links and refreshes on deep URLs still load the app.
+- File names are case-sensitive on GitHub Pages; keep references identical to the file names in `public/`.
 
 ## Design notes
 
@@ -66,4 +86,5 @@ Milestones 1 and 2 are complete (homepage, brand foundation, product catalogue a
 - Page titles and meta descriptions are set in the browser by `useDocumentMeta`. Search engines that run JavaScript will see them, but social previews and some crawlers read only the initial HTML.
 - This is a client-rendered single-page app. Before launch, decide on pre-rendering or server rendering for the public pages.
 - Every public page now sets its own title and description in the browser. Still to do before launch: Open Graph / social preview tags, canonical URLs, `robots.txt` and a sitemap, and structured data for the business once contact details are approved.
-- Hindi pages will need `lang="hi"` and language-specific URLs or alternates.
+- Language is not part of the URL, so Hindi and English share one address. Search engines cannot index the two languages separately. Before launch, consider language URLs (for example `/hi/...` and `/en/...`) with `hreflang` alternates, together with pre-rendering.
+- The static `index.html` is English (`lang="en"`); a saved Hindi preference is applied after the script loads.

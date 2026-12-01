@@ -1,4 +1,5 @@
 import type { CompanyInfo } from '../types/company.ts'
+import { assetUrl } from '../utils/assetUrl.ts'
 
 // Contact details as supplied in the company profile and catalogue.
 export const company: CompanyInfo = {
@@ -9,12 +10,12 @@ export const company: CompanyInfo = {
   phoneHref: 'tel:+918839189392',
   whatsappHref: 'https://wa.me/918839189392',
   email: 'sarthakpanwar915@gmail.com',
-  instagramHandle: '@sk.agro',
-  instagramHref: 'https://www.instagram.com/sk.agro/',
+  instagramHandle: '@_sk.agro_',
+  instagramHref: 'https://www.instagram.com/_sk.agro_/',
 }
 
 export const logo = {
-  src: '/logo/sk-logo.jpeg',
+  src: assetUrl('logo/sk-logo.jpeg'),
   width: 1350,
   height: 1264,
 }

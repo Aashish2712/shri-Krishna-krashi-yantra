@@ -1,10 +1,11 @@
 import { company } from '../../data/company.ts'
-import { homeContent } from '../../data/homeContent.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import Button from '../ui/Button.tsx'
 import './DealerCtaSection.css'
 
 function DealerCtaSection() {
-  const { dealer } = homeContent
+  const { t } = useLanguage()
+  const dealer = t.home.dealer
 
   return (
     <section className="dealer-cta" aria-labelledby="dealer-title">
@@ -17,10 +18,10 @@ function DealerCtaSection() {
         </div>
         <div className="dealer-cta__actions">
           <Button to="/dealers" variant="light">
-            Become a Dealer
+            {dealer.cta}
           </Button>
           <Button href={company.whatsappHref} variant="outline-light">
-            Message on WhatsApp
+            {dealer.whatsappCta}
           </Button>
         </div>
       </div>

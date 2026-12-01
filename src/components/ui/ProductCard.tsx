@@ -1,13 +1,15 @@
-import type { Product } from '../../types/product.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
+import type { LocalizedProduct } from '../../types/product.ts'
 import Button from './Button.tsx'
 import './ProductCard.css'
 
 interface ProductCardProps {
-  product: Product
+  product: LocalizedProduct
 }
 
 function ProductCard({ product }: ProductCardProps) {
   const { image } = product
+  const { t } = useLanguage()
 
   return (
     <article className="product-card">
@@ -23,7 +25,7 @@ function ProductCard({ product }: ProductCardProps) {
           />
         ) : (
           <div className="product-card__placeholder">
-            <span>Photograph to be supplied</span>
+            <span>{t.productCard.photoPending}</span>
           </div>
         )}
       </div>
@@ -31,7 +33,7 @@ function ProductCard({ product }: ProductCardProps) {
         {product.tagline ? <p className="product-card__tagline">{product.tagline}</p> : null}
         <h3 className="product-card__name">{product.name}</h3>
         <p className="product-card__summary">
-          {product.summary ?? 'Product details to be added.'}
+          {product.summary ?? t.productCard.detailsPending}
         </p>
         {product.highlights.length > 0 ? (
           <ul className="product-card__highlights">
@@ -42,7 +44,8 @@ function ProductCard({ product }: ProductCardProps) {
         ) : null}
         <div className="product-card__action">
           <Button to={`/products/${product.slug}`} variant="outline" size="sm">
-            View Details<span className="visually-hidden">: {product.name}</span>
+            {t.common.viewDetails}
+            <span className="visually-hidden">: {product.name}</span>
           </Button>
         </div>
       </div>

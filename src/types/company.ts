@@ -10,8 +10,19 @@ export interface CompanyInfo {
   instagramHref: string
 }
 
-export interface NavItem {
-  label: string
+export type NavKey = 'home' | 'products' | 'about' | 'manufacturing' | 'dealers' | 'contact'
+export type FooterNavKey =
+  | 'home'
+  | 'productCatalogue'
+  | 'aboutUs'
+  | 'manufacturingQuality'
+  | 'becomeDealer'
+  | 'requestQuote'
+  | 'contactUs'
+
+/** Navigation entries carry a label key; the text comes from the active dictionary. */
+export interface NavItem<K extends string = string> {
+  labelKey: K
   to: string
   end?: boolean
 }

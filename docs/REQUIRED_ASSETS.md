@@ -47,7 +47,7 @@ These were received in the project conversation. They have **not** yet been adde
 - Decision on which registration and contact details may be shown publicly
 
 ### Hindi content
-- Hindi translations of navigation, page content, product descriptions and specifications, approved by the client
+- A Hindi version is now in the website (see `docs/I18N.md`). It still needs review and approval by the client, including product descriptions and the Hindi spelling of the business name.
 
 ## Milestone 3 content gaps (About, Manufacturing, Dealers, Quote, Contact)
 

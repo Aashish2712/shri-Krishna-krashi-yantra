@@ -37,18 +37,15 @@ export const quoteFieldOrder: (keyof QuoteFormValues)[] = [
   'message',
 ]
 
-/** Product options come from the product data, plus a neutral "other" choice. */
-export function getProductOptions() {
-  return [
-    ...getFeaturedProducts().map((product) => ({ value: product.slug, label: product.name })),
-    { value: OTHER_PRODUCT, label: 'Other or not sure (describe in the message)' },
-  ]
+/** Product slugs come from the product data. The select labels are localised in the form component. */
+export function getProductSlugs(): string[] {
+  return getFeaturedProducts().map((product) => product.slug)
 }
 
 /** Returns the product slug from the URL only if it is a real product. */
 export function resolveProductParam(param: string | null): string {
   if (!param) return ''
-  return getFeaturedProducts().some((product) => product.slug === param) ? param : ''
+  return getProductSlugs().includes(param) ? param : ''
 }
 
 export function getQuoteInitialValues(productSlug: string): QuoteFormValues {
@@ -67,19 +64,15 @@ export function getQuoteInitialValues(productSlug: string): QuoteFormValues {
 
 export function validateQuote(values: QuoteFormValues): FormErrors<QuoteFormValues> {
   return {
-    fullName: validateRequiredText(values.fullName, 'your full name', { min: 2, max: 100 }),
+    fullName: validateRequiredText(values.fullName, 'fullName', { min: 2, max: 100 }),
     mobile: validateMobile(values.mobile),
     email: validateOptionalEmail(values.email),
-    state: validateChoice(values.state, indianStates, 'your state'),
-    district: validateRequiredText(values.district, 'your district', { max: 80 }),
-    product: validateChoice(
-      values.product,
-      getProductOptions().map((option) => option.value),
-      'a product',
-    ),
-    quantity: validateWholeNumber(values.quantity, 'Quantity', { min: 1, max: 500, required: true }),
-    tractorHp: validateWholeNumber(values.tractorHp, 'Tractor HP', { min: 1, max: 300, required: false }),
-    message: validateOptionalText(values.message, 'Message', 1000),
+    state: validateChoice(values.state, indianStates, 'state'),
+    district: validateRequiredText(values.district, 'district', { max: 80 }),
+    product: validateChoice(values.product, [...getProductSlugs(), OTHER_PRODUCT], 'product'),
+    quantity: validateWholeNumber(values.quantity, 'quantity', { min: 1, max: 500, required: true }),
+    tractorHp: validateWholeNumber(values.tractorHp, 'tractorHp', { min: 1, max: 300, required: false }),
+    message: validateOptionalText(values.message, 'optionalMessage', 1000),
   }
 }
 

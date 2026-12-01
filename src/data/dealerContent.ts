@@ -46,4 +46,5 @@ export const dealerContent: DealerContent = {
     title: 'Dealer enquiry form',
     intro: 'Tell us a little about you and your business.',
   },
+  talkFirst: 'Prefer to talk first?',
 }

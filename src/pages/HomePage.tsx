@@ -6,13 +6,11 @@ import ManufacturingSection from '../components/home/ManufacturingSection.tsx'
 import DealerCtaSection from '../components/home/DealerCtaSection.tsx'
 import QuoteCtaSection from '../components/home/QuoteCtaSection.tsx'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts'
-
-const PAGE_TITLE = 'Shree Krishna Krashi Yantra | Agricultural Implements, Tirla, Dhar'
-const PAGE_DESCRIPTION =
-  'Shree Krishna Krashi Yantra manufactures agricultural implements in Tirla, District Dhar, Madhya Pradesh. Explore the Seed Drill, Cultivator and Duck Foot, and request a quotation.'
+import { useLanguage } from '../i18n/useLanguage.ts'
 
 function HomePage() {
-  useDocumentMeta(PAGE_TITLE, PAGE_DESCRIPTION)
+  const { t } = useLanguage()
+  useDocumentMeta(t.meta.home.title, t.meta.home.description)
 
   return (
     <>

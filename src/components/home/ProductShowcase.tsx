@@ -1,20 +1,23 @@
-import { getFeaturedProducts } from '../../services/productService.ts'
+import { useProducts } from '../../hooks/useProducts.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import ProductCard from '../ui/ProductCard.tsx'
 import SectionHeading from '../ui/SectionHeading.tsx'
 import Button from '../ui/Button.tsx'
 import './ProductShowcase.css'
 
 function ProductShowcase() {
-  const products = getFeaturedProducts()
+  const products = useProducts()
+  const { t } = useLanguage()
+  const section = t.home.products
 
   return (
     <section className="section product-showcase" aria-labelledby="products-title">
       <div className="container">
         <div id="products-title">
           <SectionHeading
-            eyebrow="Our products"
-            title="Implements built for the field"
-            intro="Prices depend on the model and your requirements. Open a product to see its details, then request a quotation."
+            eyebrow={section.eyebrow}
+            title={section.title}
+            intro={section.intro}
           />
         </div>
         <ul className="product-showcase__grid">
@@ -26,7 +29,7 @@ function ProductShowcase() {
         </ul>
         <div className="product-showcase__more">
           <Button to="/products" variant="primary">
-            View Full Catalogue
+            {section.viewAll}
           </Button>
         </div>
       </div>

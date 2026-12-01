@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
 import { company, logo } from '../../data/company.ts'
 import { footerNav } from '../../data/navigation.ts'
-import { getFeaturedProducts } from '../../services/productService.ts'
+import { useProducts } from '../../hooks/useProducts.ts'
+import { useLanguage } from '../../i18n/useLanguage.ts'
 import './Footer.css'
 
 const currentYear = new Date().getFullYear()
 
 function Footer() {
-  const products = getFeaturedProducts()
+  const { t } = useLanguage()
+  const products = useProducts()
 
   return (
     <footer className="site-footer">
@@ -18,27 +20,27 @@ function Footer() {
             src={logo.src}
             width={logo.width}
             height={logo.height}
-            alt={`${company.name} logo`}
+            alt={t.footer.logoAlt(company.name)}
             loading="lazy"
           />
           <p className="site-footer__name">{company.name}</p>
-          <p className="site-footer__tagline">{company.tagline}</p>
-          <p className="site-footer__location">{company.location}</p>
+          <p className="site-footer__tagline">{t.company.tagline}</p>
+          <p className="site-footer__location">{t.company.location}</p>
         </div>
 
-        <nav className="site-footer__col" aria-label="Footer navigation">
-          <h2 className="site-footer__heading">Explore</h2>
+        <nav className="site-footer__col" aria-label={t.common.footerNavigation}>
+          <h2 className="site-footer__heading">{t.footer.explore}</h2>
           <ul>
             {footerNav.map((item) => (
               <li key={item.to}>
-                <Link to={item.to}>{item.label}</Link>
+                <Link to={item.to}>{t.nav.footer[item.labelKey]}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav className="site-footer__col" aria-label="Product links">
-          <h2 className="site-footer__heading">Products</h2>
+        <nav className="site-footer__col" aria-label={t.common.productLinks}>
+          <h2 className="site-footer__heading">{t.footer.products}</h2>
           <ul>
             {products.map((product) => (
               <li key={product.slug}>
@@ -49,27 +51,27 @@ function Footer() {
         </nav>
 
         <div className="site-footer__col">
-          <h2 className="site-footer__heading">Contact</h2>
+          <h2 className="site-footer__heading">{t.footer.contact}</h2>
           <ul>
             <li>
-              <span className="site-footer__label">WhatsApp / Helpline</span>
+              <span className="site-footer__label">{t.footer.whatsappHelpline}</span>
               <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer">
                 {company.phoneDisplay}
               </a>
             </li>
             <li>
-              <span className="site-footer__label">Email</span>
+              <span className="site-footer__label">{t.footer.email}</span>
               <a href={`mailto:${company.email}`}>{company.email}</a>
             </li>
             <li>
-              <span className="site-footer__label">Instagram</span>
+              <span className="site-footer__label">{t.footer.instagram}</span>
               <a href={company.instagramHref} target="_blank" rel="noopener noreferrer">
                 {company.instagramHandle}
               </a>
             </li>
             <li>
-              <span className="site-footer__label">Manufacturing unit</span>
-              <span>{company.location}</span>
+              <span className="site-footer__label">{t.footer.manufacturingUnit}</span>
+              <span>{t.company.location}</span>
             </li>
           </ul>
         </div>
@@ -78,7 +80,7 @@ function Footer() {
       <div className="site-footer__bar">
         <div className="container">
           <p>
-            &copy; {currentYear} {company.name}. All rights reserved.
+            {t.footer.rights(currentYear, company.name)}
           </p>
         </div>
       </div>
